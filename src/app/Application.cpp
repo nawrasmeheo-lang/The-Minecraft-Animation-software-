@@ -76,8 +76,13 @@ void Application::drawInterface() {
     ImGui::Begin("Workspace");
     const auto active = workspaces_.activeKind();
     for (const auto kind : workspaces_.available()) {
-        Workspace label(kind);
-        if (ImGui::Selectable(label.name().data(), active == kind)) {
+        const char* label = "Unknown";
+        switch (kind) {
+            case WorkspaceKind::Modeling: label = "Modeling"; break;
+            case WorkspaceKind::Animation: label = "Animation"; break;
+            case WorkspaceKind::Rendering: label = "Rendering"; break;
+        }
+        if (ImGui::Selectable(label, active == kind)) {
             workspaces_.setActive(kind);
         }
     }
